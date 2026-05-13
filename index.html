@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Macro Dashboard</title>
+    <script src="https://cdn.jsdelivr.net/npm/react@18/umd/react.production.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@babel/standalone/babel.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/recharts/umd/Recharts.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-[#080810] text-white">
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } = Recharts;
+
+        const data = [
+            { ano: '2014', pib: 2.5 }, { ano: '2015', pib: -3.5 }, { ano: '2016', pib: -3.3 },
+            { ano: '2017', pib: 1.3 }, { ano: '2018', pib: 1.8 }, { ano: '2019', pib: 1.2 },
+            { ano: '2020', pib: -3.9 }, { ano: '2021', pib: 5.0 }, { ano: '2022', pib: 3.0 },
+            { ano: '2023', pib: 2.9 }, { ano: '2024', pib: 3.4 }
+        ];
+
+        function App() {
+            return (
+                <div className="p-4 max-w-lg mx-auto font-sans">
+                    <h1 className="text-2xl font-bold text-yellow-400 mb-6 text-center">Dashboard Econômico</h1>
+                    
+                    <div className="bg-[#11111d] p-4 rounded-xl border border-gray-800 shadow-lg">
+                        <h2 className="text-gray-300 mb-4 text-sm font-semibold">Crescimento do PIB Brasil (%)</h2>
+                        <div style={{ width: '100%', height: 300 }}>
+                            <ResponsiveContainer>
+                                <AreaChart data={data}>
+                                    <CartesianGrid strokeDasharray="3 3" stroke="#222" />
+                                    <XAxis dataKey="ano" stroke="#666" fontSize={12} />
+                                    <YAxis stroke="#666" fontSize={12} />
+                                    <Tooltip contentStyle={{backgroundColor: '#0d0d1a', border: '1px solid #ffd200'}} />
+                                    <Area type="monotone" dataKey="pib" stroke="#ffd200" fill="#ffd200" fillOpacity={0.1} strokeWidth={3} />
+                                </AreaChart>
+                            </ResponsiveContainer>
+                        </div>
+                    </div>
+                </div>
+            );
+        }
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>
+
